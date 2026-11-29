@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AgriConnect.Web/AgriConnect.Web.csproj" Id="a1c9333d-a359-4389-a6ff-e2b27e25f872" />
+  <Project Path="AgriConnect/AgriConnect.csproj" />
+</Solution>

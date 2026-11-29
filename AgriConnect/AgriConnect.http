@@ -1,0 +1,20 @@
+@AgriConnect_HostAddress = http://localhost:5248
+
+POST {{AgriConnect_HostAddress}}/api/supplierquotations
+Content-Type: application/json
+
+{
+  "supplyRequestId": 1,
+  "supplierId": "supplier-1",
+  "quotedPrice": 45.00,
+  "availableStock": 500,
+  "deliveryEstimation": "2 Days",
+  "status": "Pending"
+}
+
+### Get all Crop Listings
+GET {{AgriConnect_HostAddress}}/api/supplierquotations
+Accept: application/json
+
+### 3. Accept a Supplier Quotation (PUT)
+PUT {{AgriConnect_HostAddress}}/api/supplierquotations/1/accept
