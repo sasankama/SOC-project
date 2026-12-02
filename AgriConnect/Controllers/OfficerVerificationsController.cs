@@ -22,7 +22,7 @@ namespace AgriConnect.Controllers
         {
             // Fetch supply requests that are currently pending review
             var pendingRequests = await _context.SupplyRequests
-                .Where(r => r.Status.ToLower() == "pending" &&
+                .Where(r => r.Status.ToLower() == "pending" &&   
                             r.FarmerId != "" &&
                             r.ItemName != "" &&
                             r.Quantity > 0)
