@@ -1,10 +1,14 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AgriConnect.Web.Authorization;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 using System.Text;
+using System.Security.Claims;
 using AgriConnect.Web.Models;
 
 namespace AgriConnect.Web.Controllers
 {
+    [Authorize(Roles = AppRoles.Farmer)]
     public class FarmerController : Controller
     {
         private readonly IHttpClientFactory _clientFactory;
@@ -39,13 +43,25 @@ namespace AgriConnect.Web.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            return View();
+            return View(new SupplyRequestViewModel
+            {
+                FarmerId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty
+            });
         }
 
         // POST: /Farmer/Create
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(SupplyRequestViewModel model)
         {
+            var farmerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrWhiteSpace(farmerId))
+            {
+                return Unauthorized();
+            }
+
+            ModelState.Remove(nameof(model.FarmerId));
+            model.FarmerId = farmerId;
             if (!ModelState.IsValid) return View(model);
 
             var client = _clientFactory.CreateClient("AgriConnectApi");

@@ -1,0 +1,44 @@
+@model AgriConnect.Web.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <h2>Create a Farmer or Supplier account</h2>
+            <p>Officer and Administrator accounts can only be created by an Administrator.</p>
+            <form asp-action="Register" method="post">
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                <div class="mb-3">
+                    <label asp-for="Role" class="form-label">I am a</label>
+                    <select asp-for="Role" class="form-select" required>
+                        <option value="">Choose a role</option>
+                        <option value="Farmer">Farmer</option>
+                        <option value="Supplier">Supplier</option>
+                    </select>
+                    <span asp-validation-for="Role" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" type="email" class="form-control" autocomplete="username" required />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" class="form-control" autocomplete="new-password" required />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                    <div class="form-text">Use at least 8 characters, including uppercase, lowercase, a number, and a symbol.</div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label">Confirm password</label>
+                    <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" required />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-success">Create Account</button>
+                <a asp-action="Login" class="btn btn-outline-secondary ms-2">Back to Sign In</a>
+            </form>
+        </div>
+    </div>
+</div>

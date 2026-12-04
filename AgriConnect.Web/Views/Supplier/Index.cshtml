@@ -1,0 +1,70 @@
+@model IEnumerable<AgriConnect.Web.Models.SupplyRequestViewModel>
+
+@{
+    ViewData["Title"] = "Approved Supply Requests";
+}
+
+<div class="container mt-4">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (ViewData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger" role="alert">@ViewData["ErrorMessage"]</div>
+    }
+
+    <h2>Approved Supply Requests</h2>
+    <p>Submit your price, available stock, and delivery estimate for an approved request.</p>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped mt-3">
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Farmer ID</th>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Delivery Location</th>
+                    <th>Preferred Date</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var request in Model)
+                    {
+                        <tr>
+                            <td>@request.Id</td>
+                            <td>@request.FarmerId</td>
+                            <td>@request.ItemName</td>
+                            <td>@request.Quantity</td>
+                            <td>@request.DeliveryLocation</td>
+                            <td>@request.PreferredDate.ToString("d")</td>
+                            <td>
+                                <a asp-action="Quote" asp-route-id="@request.Id" class="btn btn-sm btn-primary">Submit Quotation</a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center">No approved supply requests are available for quotation.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
