@@ -13,11 +13,8 @@
             <form asp-action="Create" method="post">
                 <div asp-validation-summary="All" class="text-danger mb-3"></div>
 
-                <div class="mb-3">
-                    <label asp-for="FarmerId" class="form-label">Farmer ID</label>
-                    <input asp-for="FarmerId" class="form-control" placeholder="e.g., farmer-1" required />
-                    <span asp-validation-for="FarmerId" class="text-danger"></span>
-                </div>
+                <input asp-for="FarmerId" type="hidden" />
+                <p class="text-muted">Your request will be associated with your signed-in Farmer account.</p>
 
                 <div class="mb-3">
                     <label asp-for="ItemName" class="form-label">Item Name</label>

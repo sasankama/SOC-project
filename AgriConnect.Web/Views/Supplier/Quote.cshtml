@@ -1,0 +1,65 @@
+@model AgriConnect.Web.Models.SupplyQuotationViewModel
+
+@{
+    ViewData["Title"] = "Submit Supplier Quotation";
+}
+
+<div class="container mt-4">
+    <h2>Submit Quotation</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-7">
+            <div class="card mb-4">
+                <div class="card-header">Approved Supply Request #@Model.SupplyRequestId</div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Farmer ID</dt>
+                        <dd class="col-sm-8">@Model.FarmerId</dd>
+                        <dt class="col-sm-4">Item</dt>
+                        <dd class="col-sm-8">@Model.ItemName</dd>
+                        <dt class="col-sm-4">Quantity requested</dt>
+                        <dd class="col-sm-8">@Model.Quantity</dd>
+                        <dt class="col-sm-4">Delivery location</dt>
+                        <dd class="col-sm-8">@Model.DeliveryLocation</dd>
+                        <dt class="col-sm-4">Preferred date</dt>
+                        <dd class="col-sm-8">@Model.PreferredDate.ToString("d")</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <form asp-action="Quote" method="post">
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                <input asp-for="SupplyRequestId" type="hidden" />
+                <input asp-for="FarmerId" type="hidden" />
+                <input asp-for="ItemName" type="hidden" />
+                <input asp-for="Quantity" type="hidden" />
+                <input asp-for="DeliveryLocation" type="hidden" />
+                <input asp-for="PreferredDate" type="hidden" />
+
+                <p class="text-muted">This quotation will be associated with your signed-in Supplier account.</p>
+
+                <div class="mb-3">
+                    <label asp-for="QuotedPrice" class="form-label">Quoted Price</label>
+                    <input asp-for="QuotedPrice" type="number" step="0.01" min="0.01" class="form-control" required />
+                    <span asp-validation-for="QuotedPrice" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="AvailableStock" class="form-label">Available Stock</label>
+                    <input asp-for="AvailableStock" type="number" min="1" class="form-control" required />
+                    <span asp-validation-for="AvailableStock" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DeliveryEstimation" class="form-label">Delivery Estimate</label>
+                    <input asp-for="DeliveryEstimation" class="form-control" placeholder="e.g., 2 days" required />
+                    <span asp-validation-for="DeliveryEstimation" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit Quotation</button>
+                <a asp-action="Index" class="btn btn-secondary ms-2">Back to Requests</a>
+            </form>
+        </div>
+    </div>
+</div>

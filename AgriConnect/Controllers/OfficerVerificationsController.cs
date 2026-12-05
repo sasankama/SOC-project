@@ -1,12 +1,15 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AgriConnect.Authorization;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using AgriConnect.Data; // Ensure this matches your namespace
+using AgriConnect.Data;
 using AgriConnect.Models;
 
 namespace AgriConnect.Controllers
 {
     [Route("api/officer/verifications")]
     [ApiController]
+    [Authorize(Roles = AppRoles.Officer + "," + AppRoles.Administrator)]
     public class OfficerVerificationsController : ControllerBase
     {
         private readonly AgriConnectDbContext _context;

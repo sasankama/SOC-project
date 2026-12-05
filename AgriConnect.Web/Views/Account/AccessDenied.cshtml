@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="container mt-4">
+    <div class="alert alert-warning" role="alert">
+        <h2 class="alert-heading">Access denied</h2>
+        <p>Your signed-in account does not have permission to access that page. Sign in with an account assigned the required role.</p>
+        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-dark">Sign in as another user</a>
+    </div>
+</div>

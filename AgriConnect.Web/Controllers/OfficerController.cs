@@ -1,9 +1,12 @@
-﻿using AgriConnect.Web.Models;
+﻿using AgriConnect.Web.Authorization;
+using AgriConnect.Web.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 
 namespace AgriConnect.Web.Controllers
 {
+    [Authorize(Roles = AppRoles.Officer)]
     public class OfficerController : Controller
     {
         private readonly IHttpClientFactory _clientFactory;
