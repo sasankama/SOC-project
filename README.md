@@ -33,6 +33,20 @@ Each developer's local User Secrets are not shared by Git. To use the same local
 ## Local endpoints
 
 - Web client: `https://localhost:7048`
-- API: `https://localhost:7283`
+- Main API: `https://localhost:7283`
+- Officer API: `https://localhost:7263`
+
+The Officer API uses the shared AgriConnect database and authentication cookie. Officers and Administrators can review crop listings using:
+
+- `GET /api/officer/croplistings/pending`
+- `GET /api/officer/croplistings/{id}`
+- `PUT /api/officer/croplistings/{id}/approve`
+- `PUT /api/officer/croplistings/{id}/reject`
+
+Apply the crop review status migration before running the Officer API:
+
+```powershell
+dotnet ef database update --context AgriConnectDbContext --project AgriConnect
+```
 
 The web client's API URL and SQL Server connection string can be overridden with ASP.NET Core configuration/environment variables. For example, `ApiSettings__BaseUrl` overrides the API base URL.

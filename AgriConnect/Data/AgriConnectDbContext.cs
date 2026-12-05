@@ -20,6 +20,10 @@ namespace AgriConnect.Data
                 .Property(c => c.QuantityKg).HasColumnType("decimal(18,2)");
             modelBuilder.Entity<CropListing>()
                 .Property(c => c.PricePerKg).HasColumnType("decimal(18,2)");
+            modelBuilder.Entity<CropListing>()
+                .Property(c => c.Status)
+                .HasMaxLength(20)
+                .HasDefaultValue("Pending");
 
             modelBuilder.Entity<SupplierQuotation>()
                 .Property(s => s.QuotedPrice).HasColumnType("decimal(18,2)");

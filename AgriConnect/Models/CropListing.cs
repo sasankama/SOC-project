@@ -19,6 +19,10 @@ namespace AgriConnect.Models
         [Required]
         public decimal PricePerKg { get; set; }
 
+        [Required]
+        [MaxLength(20)]
+        public string Status { get; set; } = "Pending";
+
         public string Description { get; set; } = string.Empty;
 
         public DateTime PostedDate { get; set; } = DateTime.UtcNow;

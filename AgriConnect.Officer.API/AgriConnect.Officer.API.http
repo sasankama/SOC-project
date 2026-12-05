@@ -1,0 +1,15 @@
+@AgriConnect.Officer.API_HostAddress = https://localhost:7263
+
+### List crop listings awaiting review (Officer or Administrator)
+GET {{AgriConnect.Officer.API_HostAddress}}/api/officer/croplistings/pending
+Accept: application/json
+
+### Get a crop listing
+GET {{AgriConnect.Officer.API_HostAddress}}/api/officer/croplistings/1
+Accept: application/json
+
+### Approve a crop listing
+PUT {{AgriConnect.Officer.API_HostAddress}}/api/officer/croplistings/1/approve
+
+### Reject a crop listing
+PUT {{AgriConnect.Officer.API_HostAddress}}/api/officer/croplistings/1/reject
